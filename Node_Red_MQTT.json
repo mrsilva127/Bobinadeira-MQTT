@@ -1,0 +1,63 @@
+[
+    {
+        "id": "13b7c7f954489d0a",
+        "type": "ui_switch",
+        "z": "fe0b2a4f10fac724",
+        "name": "",
+        "label": "PAUSAR / RETOMAR  (ligado = bobinando)",
+        "tooltip": "Desliga: para o motor e guarda a contagem. Liga: continua de onde parou.",
+        "group": "b0b1nad3ira0grp1",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "cfp127/TT4A/controle",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "1",
+        "onvalueType": "str",
+        "onicon": "play_arrow",
+        "oncolor": "#2e7d32",
+        "offvalue": "0",
+        "offvalueType": "str",
+        "officon": "pause",
+        "offcolor": "#b26a00",
+        "animate": false,
+        "className": "",
+        "x": 510,
+        "y": 560,
+        "wires": [
+            [
+                "34e9644d2f064612"
+            ]
+        ]
+    },
+    {
+        "id": "b0b1nad3ira0grp1",
+        "type": "ui_group",
+        "name": "Bobinadeira Mqtt",
+        "tab": "b0b1nad3ira0uit1",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b0b1nad3ira0uit1",
+        "type": "ui_tab",
+        "name": "Bobinadeira Mqtt",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "39fc8b55dddeab0b",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
