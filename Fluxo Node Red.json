@@ -1,0 +1,766 @@
+[
+    {
+        "id": "fe0b2a4f10fac724",
+        "type": "tab",
+        "label": "Bobinadeira",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "group_medidores",
+        "type": "ui_group",
+        "name": "Medições em Tempo Real",
+        "tab": "",
+        "order": 1,
+        "disp": true,
+        "width": "6"
+    },
+    {
+        "id": "broker_local",
+        "type": "mqtt-broker",
+        "name": "192.168.1.5",
+        "broker": "localhost",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "fed0c092fb4ba80b",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "920cd66e63fc2798",
+        "type": "ui_group",
+        "name": "Default",
+        "tab": "",
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "b0b1nad3ira0brk1",
+        "type": "mqtt-broker",
+        "name": "Mosquitto casa",
+        "broker": "192.168.1.5",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "b0b1nad3ira0uit1",
+        "type": "ui_tab",
+        "name": "Bobinadeira Mqtt",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "b0b1nad3ira0grp1",
+        "type": "ui_group",
+        "name": "Bobinadeira Mqtt",
+        "tab": "b0b1nad3ira0uit1",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "mqtt_broker_cfg",
+        "type": "mqtt-broker",
+        "name": "Broker Local",
+        "broker": "192.168.1.2",
+        "port": "1883",
+        "clientid": "NodeRed_Bobinadeira",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true
+    },
+    {
+        "id": "ui_group_cmd",
+        "type": "ui_group",
+        "name": "Controle da Bobinadeira",
+        "tab": "",
+        "order": 1,
+        "disp": true,
+        "width": "6",
+        "collapse": false
+    },
+    {
+        "id": "1a597a34d712970a",
+        "type": "mqtt in",
+        "z": "fe0b2a4f10fac724",
+        "name": "cfp127/TT4A/#",
+        "topic": "cfp127/TT4A/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 440,
+        "wires": [
+            [
+                "078a174d86bebccd",
+                "bf8b75519c723533"
+            ]
+        ]
+    },
+    {
+        "id": "bf8b75519c723533",
+        "type": "debug",
+        "z": "fe0b2a4f10fac724",
+        "name": "debug",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 350,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "078a174d86bebccd",
+        "type": "switch",
+        "z": "fe0b2a4f10fac724",
+        "name": "por topico",
+        "property": "topic",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "cont",
+                "v": "/voltas",
+                "vt": "str"
+            },
+            {
+                "t": "cont",
+                "v": "/comprimento",
+                "vt": "str"
+            },
+            {
+                "t": "cont",
+                "v": "/status",
+                "vt": "str"
+            },
+            {
+                "t": "cont",
+                "v": "/emergencia/estado",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 4,
+        "x": 360,
+        "y": 440,
+        "wires": [
+            [
+                "3ab83b38516e665a"
+            ],
+            [
+                "d20ac4633486f9e9"
+            ],
+            [
+                "2b45e454658b0644",
+                "15294e25c914791d"
+            ],
+            [
+                "41f83a1cc59b5352"
+            ]
+        ]
+    },
+    {
+        "id": "3ab83b38516e665a",
+        "type": "ui_gauge",
+        "z": "fe0b2a4f10fac724",
+        "name": "",
+        "group": "b0b1nad3ira0grp1",
+        "order": 4,
+        "width": 3,
+        "height": 3,
+        "gtype": "gage",
+        "title": "Voltas",
+        "label": "voltas",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 100,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1190,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "edbb05ac409058af",
+        "type": "ui_chart",
+        "z": "fe0b2a4f10fac724",
+        "name": "",
+        "group": "b0b1nad3ira0grp1",
+        "order": 6,
+        "width": 6,
+        "height": 5,
+        "label": "Comprimento acumulado (cm)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "Aguardando voltas...",
+        "dot": true,
+        "ymin": "0",
+        "ymax": "999",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1270,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2b45e454658b0644",
+        "type": "function",
+        "z": "fe0b2a4f10fac724",
+        "name": "status / novo ciclo",
+        "func": "const s = String(msg.payload);\nif (s === \"Bobinando\") {            // novo ciclo: zera as contas e limpa os graficos\n    flow.set(\"compAnterior\", 0);\n    flow.set(\"volta\", 0);\n    return [ { payload: s }, { payload: [] } ];\n}\nreturn [ { payload: s }, null ];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 420,
+        "wires": [
+            [
+                "e2355e512c8aad18"
+            ],
+            [
+                "edbb05ac409058af"
+            ]
+        ]
+    },
+    {
+        "id": "e2355e512c8aad18",
+        "type": "ui_text",
+        "z": "fe0b2a4f10fac724",
+        "group": "b0b1nad3ira0grp1",
+        "order": 8,
+        "width": 6,
+        "height": 1,
+        "name": "",
+        "label": "Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 1190,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "30e8f4a702f3db4d",
+        "type": "ui_button",
+        "z": "fe0b2a4f10fac724",
+        "name": "",
+        "group": "b0b1nad3ira0grp1",
+        "order": 2,
+        "width": 6,
+        "height": 2,
+        "passthru": false,
+        "label": "Emergência",
+        "tooltip": "Para o motor imediatamente",
+        "color": "#ffffff",
+        "bgcolor": "#c62828",
+        "className": "",
+        "icon": "warning",
+        "payload": "1",
+        "payloadType": "str",
+        "topic": "cfp127/TT4A/emergencia",
+        "topicType": "str",
+        "x": 310,
+        "y": 680,
+        "wires": [
+            [
+                "bcc6ae9b27020919",
+                "145e4c3fac8c388d"
+            ]
+        ]
+    },
+    {
+        "id": "99f939ab8f76c27a",
+        "type": "ui_button",
+        "z": "fe0b2a4f10fac724",
+        "name": "",
+        "group": "b0b1nad3ira0grp1",
+        "order": 3,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "label": "Liberar / rearmar",
+        "tooltip": "Libera a emergencia (o ciclo recomeca do zero)",
+        "color": "#ffffff",
+        "bgcolor": "#2e7d32",
+        "className": "",
+        "icon": "lock_open",
+        "payload": "0",
+        "payloadType": "str",
+        "topic": "cfp127/TT4A/emergencia",
+        "topicType": "str",
+        "x": 330,
+        "y": 620,
+        "wires": [
+            [
+                "bcc6ae9b27020919"
+            ]
+        ]
+    },
+    {
+        "id": "bcc6ae9b27020919",
+        "type": "mqtt out",
+        "z": "fe0b2a4f10fac724",
+        "name": "cfp127/TT4A/emergencia",
+        "topic": "cfp127/TT4A/emergencia",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 670,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "145e4c3fac8c388d",
+        "type": "trigger",
+        "z": "fe0b2a4f10fac724",
+        "name": "sem confirmação em 3 s",
+        "op1": "",
+        "op2": "SEM_CONFIRMACAO",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "3",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "topic": "topic",
+        "outputs": 1,
+        "x": 670,
+        "y": 780,
+        "wires": [
+            [
+                "9043a77dcb2a771c"
+            ]
+        ]
+    },
+    {
+        "id": "9043a77dcb2a771c",
+        "type": "function",
+        "z": "fe0b2a4f10fac724",
+        "name": "aviso sem confirmação",
+        "func": "return { topic: \"⚠ SEM CONFIRMAÇÃO DA PLACA\",\n         payload: \"O comando de emergência foi enviado, mas a placa NÃO confirmou a parada em 3 s (offline?). USE O BOTÃO FÍSICO DE EMERGÊNCIA!\" };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 960,
+        "y": 760,
+        "wires": [
+            [
+                "dadcbc84d011bd13"
+            ]
+        ]
+    },
+    {
+        "id": "41f83a1cc59b5352",
+        "type": "function",
+        "z": "fe0b2a4f10fac724",
+        "name": "estado da emergência",
+        "func": "// msg.payload = \"ATIVA\" ou \"LIBERADA\" (confirmacao publicada pela placa em emergencia/estado)\nconst p = String(msg.payload).trim();\nif (p === \"ATIVA\") {\n    return [\n        { topic: \"⚠ EMERGÊNCIA ACIONADA\", payload: \"O botão de emergência foi pressionado. O motor foi PARADO e a placa confirmou.\" },\n        { payload: \"ATIVA\" },\n        { payload: \"ok\", reset: true },\n        null\n    ];\n}\nif (p === \"LIBERADA\") {\n    return [\n        null,\n        { payload: \"LIBERADA\" },\n        null,\n        { topic: \"Emergência liberada\", payload: \"Digite a quantidade de voltas no equipamento para recomeçar.\" }\n    ];\n}\nreturn null;",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 500,
+        "wires": [
+            [
+                "dadcbc84d011bd13"
+            ],
+            [
+                "ba3d8a8027362d5b"
+            ],
+            [
+                "145e4c3fac8c388d"
+            ],
+            [
+                "175b64a8b932fa35"
+            ]
+        ]
+    },
+    {
+        "id": "dadcbc84d011bd13",
+        "type": "ui_toast",
+        "z": "fe0b2a4f10fac724",
+        "position": "dialog",
+        "displayTime": "3",
+        "highlight": "#c62828",
+        "sendall": true,
+        "outputs": 1,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "aviso EMERGÊNCIA",
+        "x": 1240,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "175b64a8b932fa35",
+        "type": "ui_toast",
+        "z": "fe0b2a4f10fac724",
+        "position": "top right",
+        "displayTime": "6",
+        "highlight": "#2e7d32",
+        "sendall": true,
+        "outputs": 0,
+        "ok": "OK",
+        "cancel": "",
+        "raw": false,
+        "className": "",
+        "topic": "",
+        "name": "aviso liberada",
+        "x": 1220,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "ba3d8a8027362d5b",
+        "type": "ui_template",
+        "z": "fe0b2a4f10fac724",
+        "group": "b0b1nad3ira0grp1",
+        "name": "banner de emergência",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "format": "<div ng-style=\"{'background': (msg.payload=='ATIVA') ? '#c62828' : '#2e7d32'}\" style=\"color:white;font-weight:bold;font-size:18px;text-align:center;padding:10px;border-radius:6px;\"><span ng-if=\"msg.payload=='ATIVA'\">⚠ EMERGÊNCIA ACIONADA — MOTOR PARADO</span><span ng-if=\"msg.payload!='ATIVA'\">✔ Operação normal</span></div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1240,
+        "y": 600,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d20ac4633486f9e9",
+        "type": "ui_gauge",
+        "z": "fe0b2a4f10fac724",
+        "name": "",
+        "group": "b0b1nad3ira0grp1",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "Comprimento",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": "9999",
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 1220,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "e0b550f2d40e12a2",
+        "type": "mqtt in",
+        "z": "fe0b2a4f10fac724",
+        "name": "",
+        "topic": "cfp127/TT4A/grafico_cm",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 670,
+        "y": 340,
+        "wires": [
+            [
+                "edbb05ac409058af"
+            ]
+        ]
+    },
+    {
+        "id": "13b7c7f954489d0a",
+        "type": "ui_switch",
+        "z": "fe0b2a4f10fac724",
+        "name": "",
+        "label": "PAUSAR / RETOMAR  (ligado = bobinando)",
+        "tooltip": "Desliga: para o motor e guarda a contagem. Liga: continua de onde parou.",
+        "group": "b0b1nad3ira0grp1",
+        "order": 5,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "cfp127/TT4A/controle",
+        "topicType": "str",
+        "style": "",
+        "onvalue": "1",
+        "onvalueType": "str",
+        "onicon": "play_arrow",
+        "oncolor": "#2e7d32",
+        "offvalue": "0",
+        "offvalueType": "str",
+        "officon": "pause",
+        "offcolor": "#b26a00",
+        "animate": false,
+        "className": "",
+        "x": 1310,
+        "y": 780,
+        "wires": [
+            [
+                "34e9644d2f064612"
+            ]
+        ]
+    },
+    {
+        "id": "34e9644d2f064612",
+        "type": "mqtt out",
+        "z": "fe0b2a4f10fac724",
+        "name": "cfp127/TT4A/controle",
+        "topic": "cfp127/TT4A/controle",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 1240,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "15294e25c914791d",
+        "type": "function",
+        "z": "fe0b2a4f10fac724",
+        "name": "estado do botao de pausa",
+        "func": "// Sincroniza o botao de pausa com o que a placa informa em 'status'\nconst s = String(msg.payload);\nif (s.indexOf(\"Pausado\") === 0)   return { payload: \"0\" };   // pausada -> botao desligado\nif (s.indexOf(\"Bobinando\") === 0) return { payload: \"1\" };   // bobinando -> botao ligado\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 560,
+        "wires": [
+            [
+                "13b7c7f954489d0a"
+            ]
+        ]
+    },
+    {
+        "id": "c8e9aa0f9c6e9cd7",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
